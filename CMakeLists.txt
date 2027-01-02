@@ -122,14 +122,6 @@ endforeach()
 #
 set(MODULES libEGL.so.1 libGL.so.1 libgallium-${EGL_VERSION}.so libvulkan.so.1)
 
-# Empty libraries, with different parameters and signatures. They are only loaded when one of the
-# above is refused, to find out what the PS5 accepts (see tools/sign.py)
-foreach(id RANGE 5)
-  add_library(probe_${id} SHARED tools/probe.c)
-  set_target_properties(probe_${id} PROPERTIES PREFIX "")
-  list(APPEND MODULES ${CMAKE_BINARY_DIR}/probe_${id}.so)
-endforeach()
-
 # prospero_add_pkg signs the app and its libraries with this
 set(ELF2SELF ${CMAKE_SOURCE_DIR}/tools/sign.py)
 
